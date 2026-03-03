@@ -30,7 +30,7 @@ app.add_middleware(
 WORKSPACE = Path(__file__).parent / "workspace"
 WORKSPACE.mkdir(exist_ok=True)
 
-MAX_ITERATIONS = 5  # Lowered for quicker runs; increase when pipeline is stable
+MAX_ITERATIONS = 1  # Lowered for quicker runs; increase when pipeline is stable
 
 
 @app.exception_handler(Exception)
@@ -192,6 +192,7 @@ def _analyze_stream(req: AnalyzeRequest):
             return
 
         last_tests = generated_tests
+        yield {"type": "step_detail", "iteration": iteration, "step": "generate_tests", "title": "Agent 1: Generated tests", "content": generated_tests}
         yield {"type": "progress", "step": "run_tests", "message": f"Iteration {iteration}: Running tests (Agent 2)...", "iteration": iteration}
 
         result = run_tests(
@@ -203,6 +204,7 @@ def _analyze_stream(req: AnalyzeRequest):
         last_stdout = result.stdout
         last_stderr = result.stderr
         last_error = result.error_message
+        yield {"type": "step_detail", "iteration": iteration, "step": "run_tests", "title": "Agent 2: Test run", "content": result.stdout or "", "stderr": result.stderr or ""}
 
         if result.passed:
             try:
@@ -245,6 +247,7 @@ def _analyze_stream(req: AnalyzeRequest):
             return
 
         fix_was_applied = True
+        yield {"type": "step_detail", "iteration": iteration, "step": "fix", "title": "Agent 3: Patched code", "content": patched_content}
         yield {"type": "progress", "step": "re_run_tests", "message": f"Iteration {iteration}: Re-running tests after fix...", "iteration": iteration}
 
         re_run = run_tests(
@@ -256,6 +259,7 @@ def _analyze_stream(req: AnalyzeRequest):
         last_stdout = re_run.stdout
         last_stderr = re_run.stderr
         last_error = re_run.error_message
+        yield {"type": "step_detail", "iteration": iteration, "step": "re_run_tests", "title": "Agent 2: Re-run after fix", "content": re_run.stdout or "", "stderr": re_run.stderr or ""}
 
         if re_run.passed:
             try:
