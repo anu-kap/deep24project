@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+  background: #1a1a2e;
+  color: #e4e4e7;
+  padding: 1.5rem;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.app h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form label {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.form input,
+.form textarea {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  background: #27272a;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 4rem;
+}
+
+.form button {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.form button:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  padding: 0.75rem;
+  background: #7f1d1d;
+  color: #fecaca;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.activity-log {
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #18181b;
+  margin-bottom: 1.5rem;
+}
+
+.activity-log h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.log-content {
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  font-family: ui-monospace, monospace;
+  line-height: 1.5;
+}
+
+.log-line {
+  padding: 0.2rem 0;
+  border-bottom: 1px solid #27272a;
+}
+
+.log-time {
+  color: #71717a;
+  margin-right: 0.5rem;
+}
+
+.result {
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #18181b;
+}
+
+.result h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.result section {
+  margin-top: 1rem;
+}
+
+.result h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.result pre {
+  margin: 0;
+  padding: 0.75rem;
+  background: #27272a;
+  border-radius: 6px;
+  overflow: auto;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.result code {
+  font-family: ui-monospace, monospace;
+}
+
+.status.pass { color: #86efac; }
+.status.fail { color: #fca5a5; }
+
+code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+}
